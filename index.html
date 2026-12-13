@@ -3,18 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>TECHPAD // XYNTH DUAL-HAND LINK</title>
+  <title>TECHPAD // XYNTH GESTURE SURPRISE</title>
   <style>
     :root {
-      --bg: #030609;
-      --panel: rgba(5, 12, 18, 0.9);
-      --border: rgba(0, 255, 170, 0.34);
-      --neon-green: #00ffaa;
-      --neon-cyan: #00e5ff;
-      --neon-pink: #ff2a85;
-      --neon-amber: #ffbe0b;
-      --text: #e8fff8;
-      --muted: #6c998c;
+      --bg: #03060a;
+      --panel: rgba(6, 14, 22, 0.9);
+      --border: rgba(0, 229, 255, 0.32);
+      --cyan: #00e5ff;
+      --green: #00ffaa;
+      --pink: #ff5ca8;
+      --amber: #ffbe0b;
+      --text: #e8fcff;
+      --muted: #78a4b0;
     }
 
     * {
@@ -26,122 +26,61 @@
     body {
       margin: 0;
       min-height: 100vh;
-      background:
-        radial-gradient(circle at 15% 15%, rgba(0, 255, 170, 0.11), transparent 42%),
-        radial-gradient(circle at 85% 85%, rgba(255, 42, 133, 0.09), transparent 45%),
-        repeating-linear-gradient(
-          0deg,
-          rgba(0, 255, 170, 0.02) 0px,
-          rgba(0, 255, 170, 0.02) 1px,
-          transparent 1px,
-          transparent 24px
-        ),
-        repeating-linear-gradient(
-          90deg,
-          rgba(0, 229, 255, 0.02) 0px,
-          rgba(0, 229, 255, 0.02) 1px,
-          transparent 1px,
-          transparent 24px
-        ),
-        var(--bg);
+      background: radial-gradient(circle at 20% 20%, rgba(0, 229, 255, 0.08), transparent 45%), var(--bg);
       color: var(--text);
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 12px;
+      padding: 10px;
       gap: 10px;
-      overflow-x: hidden;
     }
 
     .topbar {
       width: 100%;
-      max-width: 960px;
+      max-width: 980px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
       background: var(--panel);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 10px 14px;
-      box-shadow: 0 0 28px rgba(0, 255, 170, 0.1), inset 0 0 18px rgba(0, 255, 170, 0.03);
+      padding: 8px 12px;
     }
 
     .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .pulse-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: var(--neon-green);
-      box-shadow: 0 0 14px var(--neon-green);
-      animation: pulse 1.4s infinite;
-    }
-
-    @keyframes pulse {
-      0%, 100% { transform: scale(1); opacity: 1; }
-      50% { transform: scale(1.35); opacity: 0.55; }
-    }
-
-    .brand-title {
       font-weight: 700;
-      letter-spacing: 0.16em;
-      font-size: 0.95rem;
-      color: var(--neon-green);
-      text-shadow: 0 0 12px rgba(0, 255, 170, 0.55);
-    }
-
-    .brand-sub {
-      font-size: 0.7rem;
-      color: var(--muted);
-      letter-spacing: 0.05em;
+      letter-spacing: 0.14em;
+      font-size: 0.9rem;
+      color: var(--cyan);
+      text-shadow: 0 0 10px rgba(0, 229, 255, 0.45);
     }
 
     .controls {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 6px;
       align-items: center;
     }
 
     button, select {
-      background: rgba(9, 20, 30, 0.96);
+      background: rgba(9, 21, 33, 0.95);
       color: var(--text);
-      border: 1px solid rgba(0, 255, 170, 0.35);
+      border: 1px solid rgba(0, 229, 255, 0.35);
       border-radius: 7px;
-      padding: 8px 12px;
+      padding: 7px 10px;
       font-family: inherit;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       cursor: pointer;
-      transition: transform 0.1s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    button:hover:not(:disabled), select:hover {
-      border-color: var(--neon-cyan);
-      box-shadow: 0 0 12px rgba(0, 229, 255, 0.25);
-    }
-
-    button:active:not(:disabled) {
-      transform: scale(0.97);
     }
 
     button.primary {
-      background: linear-gradient(135deg, rgba(0, 255, 170, 0.22), rgba(0, 229, 255, 0.18));
-      border-color: var(--neon-green);
-      color: var(--neon-green);
+      border-color: var(--green);
+      color: var(--green);
       font-weight: 700;
-    }
-
-    button.toggled {
-      border-color: var(--neon-green);
-      color: var(--neon-green);
-      box-shadow: 0 0 10px rgba(0, 255, 170, 0.22);
+      background: rgba(0, 255, 170, 0.14);
     }
 
     button:disabled {
@@ -149,19 +88,43 @@
       cursor: not-allowed;
     }
 
-    .stage-wrap {
+    .stage {
       position: relative;
       width: 100%;
-      max-width: 960px;
-      aspect-ratio: 4 / 3;
+      max-width: 980px;
+      aspect-ratio: 16 / 10;
       border-radius: 12px;
       overflow: hidden;
       border: 1px solid var(--border);
-      background: #020406;
-      box-shadow: 0 0 40px rgba(0, 255, 170, 0.12);
+      background: #010306;
+      box-shadow: 0 0 35px rgba(0, 229, 255, 0.12);
     }
 
-    video, canvas {
+    #particleCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .cam-box {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      width: 28%;
+      min-width: 150px;
+      max-width: 260px;
+      aspect-ratio: 4 / 3;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid rgba(0, 229, 255, 0.55);
+      background: #050a10;
+      box-shadow: 0 0 20px rgba(0, 229, 255, 0.2);
+      z-index: 2;
+    }
+
+    .cam-box video,
+    .cam-box canvas {
       position: absolute;
       inset: 0;
       width: 100%;
@@ -170,68 +133,54 @@
       transform: scaleX(-1);
     }
 
-    canvas {
+    .cam-box canvas {
       pointer-events: none;
     }
 
-    .hud-overlay {
+    .hud {
       position: absolute;
-      inset: 0;
-      pointer-events: none;
+      top: 12px;
+      right: 12px;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      padding: 12px;
-      background: repeating-linear-gradient(
-        to bottom,
-        transparent 0px,
-        transparent 3px,
-        rgba(0, 255, 170, 0.03) 4px
-      );
+      align-items: flex-end;
+      gap: 6px;
+      z-index: 2;
+      pointer-events: none;
     }
 
-    .hud-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .chip {
+    .tag {
       background: rgba(4, 10, 16, 0.82);
-      border: 1px solid rgba(0, 255, 170, 0.32);
+      border: 1px solid rgba(0, 229, 255, 0.35);
       border-radius: 7px;
-      padding: 6px 10px;
+      padding: 5px 9px;
       font-size: 0.72rem;
-      color: var(--text);
-      backdrop-filter: blur(4px);
     }
 
-    .chip strong {
-      color: var(--neon-cyan);
+    .tag strong {
+      color: var(--green);
     }
 
-    .guide-bar {
+    .legend {
       width: 100%;
-      max-width: 960px;
+      max-width: 980px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 8px;
       background: var(--panel);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 10px 14px;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
-      gap: 8px;
-      font-size: 0.74rem;
+      padding: 10px 12px;
+      font-size: 0.73rem;
     }
 
-    .guide-item {
-      border-left: 2px solid var(--neon-green);
+    .legend-item {
+      border-left: 2px solid var(--cyan);
       padding-left: 8px;
       color: var(--muted);
     }
 
-    .guide-item b {
+    .legend-item b {
       color: var(--text);
       display: block;
       margin-bottom: 2px;
@@ -240,59 +189,50 @@
 </head>
 <body>
   <div class="topbar">
-    <div class="brand">
-      <div class="pulse-dot"></div>
-      <div>
-        <div class="brand-title">TECHPAD // XYNTH</div>
-        <div class="brand-sub">DUAL-HAND TRACKING • PINCH LINK • NEON &amp; ∫ SYNTHESIS</div>
-      </div>
-    </div>
-
+    <div class="brand">TECHPAD // XYNTH</div>
     <div class="controls">
       <button id="startBtn" class="primary">INIT CAMERA</button>
-      <select id="modeSelect" title="Interaction Mode">
-        <option value="xynth">MODE: XYNTH PINCH LINK</option>
-        <option value="draw">MODE: INDEX DRAW / AUTO-∫</option>
-        <option value="bend">MODE: BEND LINE (PINCH)</option>
+      <select id="modeSelect">
+        <option value="xynth">GESTURE MESSAGES + LINK</option>
+        <option value="draw">INDEX DRAW / AUTO-∫</option>
       </select>
-      <button id="autoSnapBtn" class="toggled" title="Toggle Auto ∫ Recognition">AUTO-∫: ON</button>
-      <button id="integralBtn">SNAP ∫ NOW</button>
+      <button id="heartBtn">HEART BURST</button>
+      <button id="integralBtn">SNAP ∫</button>
       <button id="clearBtn">CLEAR</button>
     </div>
   </div>
 
-  <div class="stage-wrap">
-    <video id="video" autoplay playsinline muted></video>
-    <canvas id="canvas"></canvas>
+  <div class="stage">
+    <canvas id="particleCanvas"></canvas>
 
-    <div class="hud-overlay">
-      <div class="hud-row">
-        <div class="chip" id="statusChip">STATUS: <strong>STANDBY — TAP INIT CAMERA</strong></div>
-        <div class="chip" id="gestureChip">LINK: <strong>IDLE</strong></div>
-      </div>
-      <div class="hud-row">
-        <div class="chip" id="telemetryChip">HANDS: <strong>0/2</strong> • NODES: <strong>0</strong></div>
-        <div class="chip" id="colorChip">SYNTH: <strong>#00FFAA / #00E5FF</strong></div>
-      </div>
+    <div class="cam-box">
+      <video id="video" autoplay playsinline muted></video>
+      <canvas id="camCanvas"></canvas>
+    </div>
+
+    <div class="hud">
+      <div class="tag" id="statusTag">STATUS: <strong>STANDBY</strong></div>
+      <div class="tag" id="handTag">HANDS: <strong>0/2</strong></div>
+      <div class="tag" id="modeTag">GESTURE: <strong>IDLE</strong></div>
     </div>
   </div>
 
-  <div class="guide-bar">
-    <div class="guide-item">
-      <b>1. Two-Hand Pinch Link</b>
-      Pinch thumb + index on <b>both hands</b> to lock a glowing laser/synth line directly between your two pinch points.
+  <div class="legend">
+    <div class="legend-item">
+      <b>Open Palm (5 Fingers)</b>
+      "I LOVE YOU" + glowing hearts
     </div>
-    <div class="guide-item">
-      <b>2. Single-Hand Pinch Trail</b>
-      In Xynth mode, pinching on one hand lets you pull/connect a glowing synth beam from your pinch point.
+    <div class="legend-item">
+      <b>Peace Sign (2 Fingers)</b>
+      "IKAW LANG PALAGI"
     </div>
-    <div class="guide-item">
-      <b>3. Index Point &amp; Trace ∫</b>
-      Point your index finger to draw neon lines or trace an <b>∫</b> curve to auto-snap a glowing integral.
+    <div class="legend-item">
+      <b>Single Pinch</b>
+      "MY FAVORITE PERSON" + trail
     </div>
-    <div class="guide-item">
-      <b>4. 21-Point Hand Rings</b>
-      Glowing rings track every joint on both hands so you can line up pinches and gestures cleanly.
+    <div class="legend-item">
+      <b>Both Hands Pinch</b>
+      "FOREVER &amp; ALWAYS" + beam
     </div>
   </div>
 
@@ -302,19 +242,29 @@
       HandLandmarker
     } from "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.0";
 
+    const MESSAGES = {
+      palm: { text: "I LOVE YOU", color: "#ff5ca8", hearts: true },
+      peace: { text: "IKAW LANG PALAGI", color: "#00e5ff", hearts: false },
+      pinch: { text: "MY FAVORITE PERSON", color: "#00ffaa", hearts: false },
+      dual: { text: "FOREVER & ALWAYS", color: "#00ffaa", hearts: true }
+    };
+
     const video = document.getElementById("video");
-    const canvas = document.getElementById("canvas");
-    const ctx = canvas.getContext("2d");
+    const camCanvas = document.getElementById("camCanvas");
+    const camCtx = camCanvas.getContext("2d");
+
+    const pCanvas = document.getElementById("particleCanvas");
+    const pCtx = pCanvas.getContext("2d");
 
     const startBtn = document.getElementById("startBtn");
     const modeSelect = document.getElementById("modeSelect");
-    const autoSnapBtn = document.getElementById("autoSnapBtn");
+    const heartBtn = document.getElementById("heartBtn");
     const integralBtn = document.getElementById("integralBtn");
     const clearBtn = document.getElementById("clearBtn");
 
-    const statusChip = document.getElementById("statusChip");
-    const gestureChip = document.getElementById("gestureChip");
-    const telemetryChip = document.getElementById("telemetryChip");
+    const statusTag = document.getElementById("statusTag");
+    const handTag = document.getElementById("handTag");
+    const modeTag = document.getElementById("modeTag");
 
     const HAND_CONNECTIONS = [
       [0, 1], [1, 2], [2, 3], [3, 4],
@@ -329,109 +279,146 @@
     let smoothedHands = [];
     let lastVideoTime = -1;
     let running = false;
-    let autoSnapIntegral = true;
 
-    let strokes = []; // Each stroke: { points: [{x, y}], color: string }
+    let strokes = [];
     let currentStroke = null;
-    let dualBridgeLine = null; // Active line connecting left & right pinch points
-    let activeGrab = null;
+    let dualBeam = null;
+    let particles = [];
 
+    let lastTriggeredKey = "";
+    let lastTriggerTime = 0;
+    const TRIGGER_COOLDOWN_MS = 1800;
     const SMOOTH_ALPHA = 0.48;
 
+    function resizeCanvases() {
+      const rect = pCanvas.getBoundingClientRect();
+      pCanvas.width = Math.max(1, Math.floor(rect.width));
+      pCanvas.height = Math.max(1, Math.floor(rect.height));
+
+      camCanvas.width = video.videoWidth || 320;
+      camCanvas.height = video.videoHeight || 240;
+    }
+
+    window.addEventListener("resize", resizeCanvases);
+    resizeCanvases();
+
     function setStatus(msg) {
-      statusChip.innerHTML = `STATUS: <strong>${msg}</strong>`;
+      statusTag.innerHTML = `STATUS: <strong>${msg}</strong>`;
+    }
+
+    function setHandCount(n) {
+      handTag.innerHTML = `HANDS: <strong>${n}/2</strong>`;
     }
 
     function setGesture(msg) {
-      gestureChip.innerHTML = `LINK: <strong>${msg}</strong>`;
+      modeTag.innerHTML = `GESTURE: <strong>${msg}</strong>`;
     }
 
-    function updateTelemetry(handsCount) {
-      telemetryChip.innerHTML = `HANDS: <strong>${handsCount}/2</strong> • NODES: <strong>${handsCount * 21}</strong>`;
-    }
-
-    autoSnapBtn.addEventListener("click", () => {
-      autoSnapIntegral = !autoSnapIntegral;
-      autoSnapBtn.textContent = `AUTO-∫: ${autoSnapIntegral ? "ON" : "OFF"}`;
-      autoSnapBtn.classList.toggle("toggled", autoSnapIntegral);
-    });
-
-    async function initModel() {
-      setStatus("LOADING XYNTH HAND ENGINE...");
-      const vision = await FilesetResolver.forVisionTasks(
-        "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.0/wasm"
-      );
-
-      const modelPath =
-        "https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task";
-
-      try {
-        handLandmarker = await HandLandmarker.createFromOptions(vision, {
-          baseOptions: { modelAssetPath: modelPath, delegate: "GPU" },
-          runningMode: "VIDEO",
-          numHands: 2
-        });
-      } catch {
-        handLandmarker = await HandLandmarker.createFromOptions(vision, {
-          baseOptions: { modelAssetPath: modelPath, delegate: "CPU" },
-          runningMode: "VIDEO",
-          numHands: 2
+    function spawnSpark(x, y, color = "#00e5ff", count = 3) {
+      for (let i = 0; i < count; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = 0.4 + Math.random() * 1.8;
+        particles.push({
+          x,
+          y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          size: 1.5 + Math.random() * 2.4,
+          alpha: 1,
+          decay: 0.015 + Math.random() * 0.02,
+          color,
+          targetX: null,
+          targetY: null,
+          isHeart: false
         });
       }
-
-      setStatus("ENGINE READY — TAP INIT CAMERA");
     }
 
-    startBtn.addEventListener("click", async () => {
-      try {
-        startBtn.disabled = true;
-        if (!handLandmarker) await initModel();
-
-        setStatus("REQUESTING CAMERA ACCESS...");
-        const stream = await navigator.mediaDevices.getUserMedia({
-          video: {
-            facingMode: "user",
-            width: { ideal: 640 },
-            height: { ideal: 480 }
-          },
-          audio: false
+    function spawnHeartBurst(cx, cy, color = "#ff5ca8", total = 48) {
+      for (let i = 0; i < total; i++) {
+        const t = (i / total) * Math.PI * 2;
+        const hx = 16 * Math.pow(Math.sin(t), 3);
+        const hy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+        particles.push({
+          x: cx,
+          y: cy,
+          vx: hx * 0.16 + (Math.random() - 0.5) * 0.6,
+          vy: hy * 0.16 + (Math.random() - 0.5) * 0.6,
+          size: 2.2 + Math.random() * 1.6,
+          alpha: 1,
+          decay: 0.008 + Math.random() * 0.006,
+          color: i % 2 === 0 ? color : "#ff85be",
+          targetX: null,
+          targetY: null,
+          isHeart: true
         });
-
-        video.srcObject = stream;
-        await new Promise((resolve) => {
-          if (video.readyState >= 2) return resolve();
-          video.addEventListener("loadeddata", resolve, { once: true });
-        });
-
-        canvas.width = video.videoWidth || 640;
-        canvas.height = video.videoHeight || 480;
-
-        running = true;
-        setStatus("ONLINE — XYNTH TRACKING ARMED");
-        requestAnimationFrame(loop);
-      } catch (err) {
-        startBtn.disabled = false;
-        setStatus(`CAMERA ERROR: ${err.message || "PERMISSION DENIED"}`);
       }
-    });
+    }
 
-    clearBtn.addEventListener("click", () => {
-      strokes = [];
-      currentStroke = null;
-      dualBridgeLine = null;
-      activeGrab = null;
-      setGesture("BUFFER PURGED");
-    });
+    function spawnTextParticles(text, accentColor = "#00e5ff") {
+      const clean = (text || "").trim();
+      if (!clean) return;
 
-    integralBtn.addEventListener("click", () => {
-      const cx = canvas.width * 0.5;
-      const cy = canvas.height * 0.5;
-      strokes.push({
-        points: buildIntegralPoints(cx, cy, Math.min(canvas.width, canvas.height) * 0.25),
-        color: "#00e5ff"
-      });
-      setGesture("∫ SYMBOL INJECTED");
-    });
+      const off = document.createElement("canvas");
+      off.width = pCanvas.width;
+      off.height = pCanvas.height;
+      const octx = off.getContext("2d");
+
+      const fontSize = Math.max(30, Math.min(94, Math.floor(pCanvas.width / Math.max(7, clean.length * 0.66))));
+      octx.fillStyle = "#ffffff";
+      octx.font = `900 ${fontSize}px sans-serif`;
+      octx.textAlign = "center";
+      octx.textBaseline = "middle";
+      octx.fillText(clean, off.width * 0.56, off.height * 0.52);
+
+      const data = octx.getImageData(0, 0, off.width, off.height).data;
+      const step = Math.max(5, Math.floor(fontSize / 12));
+      const formed = [];
+
+      for (let y = 0; y < off.height; y += step) {
+        for (let x = 0; x < off.width; x += step) {
+          const alpha = data[(y * off.width + x) * 4 + 3];
+          if (alpha > 140) {
+            formed.push({
+              x: x + (Math.random() - 0.5) * 90,
+              y: y + (Math.random() - 0.5) * 90,
+              vx: 0,
+              vy: 0,
+              size: 1.8 + Math.random() * 1.6,
+              alpha: 0.96,
+              decay: 0.0022,
+              color: Math.random() > 0.25 ? accentColor : "#00e5ff",
+              targetX: x,
+              targetY: y,
+              isHeart: false
+            });
+          }
+        }
+      }
+
+      particles = formed.slice(0, 2600);
+    }
+
+    function triggerGesturePreset(key, anchorX, anchorY) {
+      const preset = MESSAGES[key];
+      if (!preset) return;
+      const now = performance.now();
+      if (key === lastTriggeredKey && now - lastTriggerTime < TRIGGER_COOLDOWN_MS) {
+        return;
+      }
+      lastTriggeredKey = key;
+      lastTriggerTime = now;
+      spawnTextParticles(preset.text, preset.color);
+      if (preset.hearts) {
+        spawnHeartBurst(
+          anchorX ?? pCanvas.width * 0.56,
+          anchorY ?? pCanvas.height * 0.52,
+          preset.color,
+          44
+        );
+      }
+      setGesture(`${preset.text}`);
+    }
 
     function buildIntegralPoints(cx, cy, height) {
       const pts = [];
@@ -449,342 +436,276 @@
           x -= u * u * w * 0.7;
         }
         pts.push({ x, y });
+        spawnSpark(x, y, "#00e5ff", 1);
       }
       return pts;
     }
 
-    function trySnapIntegral(strokeObj) {
-      const stroke = strokeObj.points;
-      if (!stroke || stroke.length < 14) return strokeObj;
+    heartBtn.addEventListener("click", () => {
+      spawnHeartBurst(pCanvas.width * 0.56, pCanvas.height * 0.52, "#ff5ca8", 60);
+      setGesture("HEART BURST");
+    });
 
-      let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
-      for (const p of stroke) {
-        if (p.x < minX) minX = p.x;
-        if (p.x > maxX) maxX = p.x;
-        if (p.y < minY) minY = p.y;
-        if (p.y > maxY) maxY = p.y;
-      }
+    integralBtn.addEventListener("click", () => {
+      strokes.push({
+        points: buildIntegralPoints(pCanvas.width * 0.55, pCanvas.height * 0.5, pCanvas.height * 0.34),
+        color: "#00e5ff"
+      });
+      setGesture("∫ SNAPPED");
+    });
 
-      const width = maxX - minX;
-      const height = maxY - minY;
-      if (height < 65 || width < 14) return strokeObj;
-
-      const aspectRatio = height / width;
-      const midY = (minY + maxY) * 0.5;
-      const centerX = (minX + maxX) * 0.5;
-
-      let crossings = 0;
-      for (let i = 1; i < stroke.length; i++) {
-        const prevDx = stroke[i - 1].x - centerX;
-        const currDx = stroke[i].x - centerX;
-        if (
-          Math.abs(stroke[i].y - midY) < height * 0.42 &&
-          ((prevDx <= 0 && currDx > 0) || (prevDx >= 0 && currDx < 0))
-        ) {
-          crossings++;
-        }
-      }
-
-      const verticalProgress = Math.abs(stroke[stroke.length - 1].y - stroke[0].y);
-      if (aspectRatio >= 1.45 && crossings >= 2 && verticalProgress >= height * 0.65) {
-        const cx = (minX + maxX) * 0.5;
-        const cy = (minY + maxY) * 0.5;
-        setGesture("AUTO-SNAPPED TO ∫");
-        return {
-          points: buildIntegralPoints(cx, cy, height),
-          color: "#00e5ff"
-        };
-      }
-      return strokeObj;
-    }
-
-    function finalizeCurrentStroke() {
-      if (!currentStroke) return;
-      if (currentStroke.points.length < 2) {
-        strokes.pop();
-      } else if (autoSnapIntegral) {
-        const idx = strokes.indexOf(currentStroke);
-        if (idx !== -1) {
-          strokes[idx] = trySnapIntegral(currentStroke);
-        }
-      }
+    clearBtn.addEventListener("click", () => {
+      strokes = [];
       currentStroke = null;
+      dualBeam = null;
+      particles = [];
+      lastTriggeredKey = "";
+      setGesture("CLEARED");
+    });
+
+    async function initModel() {
+      setStatus("LOADING ENGINE...");
+      const vision = await FilesetResolver.forVisionTasks(
+        "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.0/wasm"
+      );
+      const modelPath =
+        "https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task";
+      try {
+        handLandmarker = await HandLandmarker.createFromOptions(vision, {
+          baseOptions: { modelAssetPath: modelPath, delegate: "GPU" },
+          runningMode: "VIDEO",
+          numHands: 2
+        });
+      } catch {
+        handLandmarker = await HandLandmarker.createFromOptions(vision, {
+          baseOptions: { modelAssetPath: modelPath, delegate: "CPU" },
+          runningMode: "VIDEO",
+          numHands: 2
+        });
+      }
+      setStatus("READY");
     }
+
+    startBtn.addEventListener("click", async () => {
+      try {
+        startBtn.disabled = true;
+        if (!handLandmarker) await initModel();
+        setStatus("STARTING CAM...");
+        const stream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: "user", width: { ideal: 640 }, height: { ideal: 480 } },
+          audio: false
+        });
+        video.srcObject = stream;
+        await new Promise((res) => {
+          if (video.readyState >= 2) return res();
+          video.addEventListener("loadeddata", res, { once: true });
+        });
+        resizeCanvases();
+        running = true;
+        setStatus("LIVE");
+        requestAnimationFrame(loop);
+      } catch (err) {
+        startBtn.disabled = false;
+        setStatus(`ERR: ${err.message || "CAM BLOCKED"}`);
+      }
+    });
 
     function smoothHands(rawList) {
       if (!rawList || rawList.length === 0) {
         smoothedHands = [];
         return [];
       }
-      const next = [];
-      for (let h = 0; h < rawList.length; h++) {
-        const raw = rawList[h];
+      const next = rawList.map((raw, h) => {
         const prev = smoothedHands[h];
         if (!prev || prev.length !== raw.length) {
-          next.push(raw.map((p) => ({ x: p.x, y: p.y, z: p.z || 0 })));
-        } else {
-          next.push(
-            raw.map((p, i) => ({
-              x: prev[i].x + (p.x - prev[i].x) * SMOOTH_ALPHA,
-              y: prev[i].y + (p.y - prev[i].y) * SMOOTH_ALPHA,
-              z: prev[i].z + ((p.z || 0) - prev[i].z) * SMOOTH_ALPHA
-            }))
-          );
+          return raw.map((p) => ({ x: p.x, y: p.y }));
         }
-      }
+        return raw.map((p, i) => ({
+          x: prev[i].x + (p.x - prev[i].x) * SMOOTH_ALPHA,
+          y: prev[i].y + (p.y - prev[i].y) * SMOOTH_ALPHA
+        }));
+      });
       smoothedHands = next;
       return smoothedHands;
     }
 
-    function isFingerExtended(lm, tipIdx, pipIdx) {
-      return lm[tipIdx].y < lm[pipIdx].y - 0.015;
+    function drawHandDotsOnCam(lm, idx) {
+      const color = idx === 0 ? "#00e5ff" : "#00ffaa";
+      camCtx.save();
+      camCtx.strokeStyle = "rgba(0, 229, 255, 0.45)";
+      camCtx.lineWidth = 1.5;
+      for (const [a, b] of HAND_CONNECTIONS) {
+        camCtx.beginPath();
+        camCtx.moveTo(lm[a].x * camCanvas.width, lm[a].y * camCanvas.height);
+        camCtx.lineTo(lm[b].x * camCanvas.width, lm[b].y * camCanvas.height);
+        camCtx.stroke();
+      }
+      for (let i = 0; i < lm.length; i++) {
+        const x = lm[i].x * camCanvas.width;
+        const y = lm[i].y * camCanvas.height;
+        camCtx.beginPath();
+        camCtx.arc(x, y, [4, 8, 12, 16, 20].includes(i) ? 5 : 3, 0, Math.PI * 2);
+        camCtx.fillStyle = color;
+        camCtx.fill();
+      }
+      camCtx.restore();
     }
 
-    function getHandMetrics(lm) {
-      const ix = lm[8].x * canvas.width;
-      const iy = lm[8].y * canvas.height;
-      const tx = lm[4].x * canvas.width;
-      const ty = lm[4].y * canvas.height;
+    function getMetrics(lm) {
+      const ix = (1 - lm[8].x) * pCanvas.width;
+      const iy = lm[8].y * pCanvas.height;
+      const tx = (1 - lm[4].x) * pCanvas.width;
+      const ty = lm[4].y * pCanvas.height;
       const pinchDist = Math.hypot(ix - tx, iy - ty);
-      const isPinching = pinchDist < 38;
+
+      const indexUp = lm[8].y < lm[6].y - 0.015;
+      const middleUp = lm[12].y < lm[10].y - 0.015;
+      const ringUp = lm[16].y < lm[14].y - 0.015;
+      const pinkyUp = lm[20].y < lm[18].y - 0.015;
+      const thumbOut = Math.hypot(lm[4].x - lm[2].x, lm[4].y - lm[2].y) > 0.055;
+
+      const isPeace = indexUp && middleUp && !ringUp && !pinkyUp;
+      const isOpenPalm = indexUp && middleUp && ringUp && pinkyUp && thumbOut;
+      const isIndexOnly = indexUp && !middleUp && !ringUp && !pinkyUp;
+
       return {
         ix,
         iy,
-        tx,
-        ty,
         px: (ix + tx) * 0.5,
         py: (iy + ty) * 0.5,
-        isPinching,
-        indexUp: isFingerExtended(lm, 8, 6),
-        middleUp: isFingerExtended(lm, 12, 10),
-        ringUp: isFingerExtended(lm, 16, 14),
-        pinkyUp: isFingerExtended(lm, 20, 18)
+        isPinching: pinchDist < 42,
+        isPeace,
+        isOpenPalm,
+        isIndexOnly
       };
     }
 
-    function findNearestStrokePoint(x, y, maxDist = 48) {
-      let best = null;
-      let minD = maxDist;
-      for (let s = 0; s < strokes.length; s++) {
-        const line = strokes[s].points;
-        for (let p = 0; p < line.length; p++) {
-          const d = Math.hypot(line[p].x - x, line[p].y - y);
-          if (d < minD) {
-            minD = d;
-            best = { strokeIdx: s, pointIdx: p };
-          }
-        }
-      }
-      return best;
-    }
-
-    function drawHandCircles(lm, handIndex) {
-      const accent = handIndex === 0 ? "#00ffaa" : "#ff2a85";
-      ctx.save();
-      ctx.strokeStyle = handIndex === 0 ? "rgba(0, 255, 170, 0.35)" : "rgba(255, 42, 133, 0.35)";
-      ctx.lineWidth = 1.5;
-
-      for (const [a, b] of HAND_CONNECTIONS) {
-        ctx.beginPath();
-        ctx.moveTo(lm[a].x * canvas.width, lm[a].y * canvas.height);
-        ctx.lineTo(lm[b].x * canvas.width, lm[b].y * canvas.height);
-        ctx.stroke();
-      }
-
-      for (let i = 0; i < lm.length; i++) {
-        const px = lm[i].x * canvas.width;
-        const py = lm[i].y * canvas.height;
-        const isTip = [4, 8, 12, 16, 20].includes(i);
-        const radius = isTip ? 7 : 4;
-
-        ctx.beginPath();
-        ctx.arc(px, py, radius, 0, Math.PI * 2);
-        ctx.fillStyle = isTip ? "rgba(0, 255, 170, 0.22)" : "rgba(0, 229, 255, 0.16)";
-        ctx.fill();
-        ctx.lineWidth = isTip ? 2 : 1.2;
-        ctx.strokeStyle = i === 8 || i === 4 ? accent : isTip ? "#00e5ff" : "rgba(232, 255, 248, 0.7)";
-        ctx.stroke();
-      }
-      ctx.restore();
-    }
-
-    function drawGlowingStrokes() {
-      ctx.save();
-      ctx.lineCap = "round";
-      ctx.lineJoin = "round";
-
-      for (const strokeObj of strokes) {
-        const line = strokeObj.points;
-        if (!line || line.length < 2) continue;
-        const color = strokeObj.color || "#00ffaa";
-
-        ctx.beginPath();
-        ctx.moveTo(line[0].x, line[0].y);
-        for (let i = 1; i < line.length; i++) {
-          ctx.lineTo(line[i].x, line[i].y);
-        }
-        ctx.strokeStyle = color;
-        ctx.globalAlpha = 0.35;
-        ctx.lineWidth = 15;
-        ctx.shadowColor = color;
-        ctx.shadowBlur = 20;
-        ctx.stroke();
-
-        ctx.beginPath();
-        ctx.moveTo(line[0].x, line[0].y);
-        for (let i = 1; i < line.length; i++) {
-          ctx.lineTo(line[i].x, line[i].y);
-        }
-        ctx.globalAlpha = 1;
-        ctx.strokeStyle = "#f2fffb";
-        ctx.lineWidth = 3.5;
-        ctx.shadowBlur = 10;
-        ctx.stroke();
-      }
-      ctx.restore();
-    }
-
-    function drawPinchReticle(m, color) {
-      ctx.save();
-      ctx.beginPath();
-      ctx.arc(m.px, m.py, m.isPinching ? 15 : 10, 0, Math.PI * 2);
-      ctx.strokeStyle = m.isPinching ? "#ffbe0b" : color;
-      ctx.lineWidth = 2.2;
-      ctx.stroke();
-
-      if (m.isPinching) {
-        ctx.beginPath();
-        ctx.arc(m.px, m.py, 4, 0, Math.PI * 2);
-        ctx.fillStyle = "#ffbe0b";
-        ctx.fill();
-      }
-      ctx.restore();
-    }
-
-    function handleGestures(hands) {
-      const mode = modeSelect.value;
-      const metrics = hands.map(getHandMetrics);
-
-      metrics.forEach((m, idx) => {
-        drawPinchReticle(m, idx === 0 ? "#00ffaa" : "#ff2a85");
-      });
-
-      // Dual-hand pinch connection: both hands pinching creates a live bridge line between them
-      if (metrics.length >= 2 && metrics[0].isPinching && metrics[1].isPinching) {
-        finalizeCurrentStroke();
-        activeGrab = null;
-
-        const a = { x: metrics[0].px, y: metrics[0].py };
-        const b = { x: metrics[1].px, y: metrics[1].py };
-
-        if (!dualBridgeLine) {
-          dualBridgeLine = {
-            points: [a, b],
-            color: "#00e5ff"
-          };
-          strokes.push(dualBridgeLine);
+    function updateAndDrawParticles() {
+      pCtx.save();
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const pt = particles[i];
+        if (pt.targetX !== null && pt.targetY !== null) {
+          pt.vx += (pt.targetX - pt.x) * 0.045;
+          pt.vy += (pt.targetY - pt.y) * 0.045;
+          pt.vx *= 0.84;
+          pt.vy *= 0.84;
+          pt.x += pt.vx;
+          pt.y += pt.vy;
         } else {
-          dualBridgeLine.points = [a, b];
+          pt.x += pt.vx;
+          pt.y += pt.vy;
+          if (pt.isHeart) {
+            pt.vx *= 0.96;
+            pt.vy *= 0.96;
+          }
+          pt.alpha -= pt.decay;
         }
 
-        // Live synth beam preview
-        ctx.save();
-        ctx.beginPath();
-        ctx.moveTo(a.x, a.y);
-        ctx.lineTo(b.x, b.y);
-        ctx.strokeStyle = "#00e5ff";
-        ctx.shadowColor = "#00e5ff";
-        ctx.shadowBlur = 18;
-        ctx.lineWidth = 4;
-        ctx.stroke();
-        ctx.restore();
+        if (pt.alpha <= 0) {
+          particles.splice(i, 1);
+          continue;
+        }
 
-        setGesture("DUAL PINCH → LIVE XYNTH BEAM LINKED");
-        return;
-      } else {
-        dualBridgeLine = null;
+        pCtx.globalAlpha = Math.max(0, pt.alpha);
+        pCtx.fillStyle = pt.color;
+        pCtx.shadowColor = pt.color;
+        pCtx.shadowBlur = 8;
+        pCtx.beginPath();
+        pCtx.arc(pt.x, pt.y, pt.size, 0, Math.PI * 2);
+        pCtx.fill();
       }
+      pCtx.restore();
+    }
 
-      if (mode === "bend") {
-        finalizeCurrentStroke();
-        const pincher = metrics.find((m) => m.isPinching);
-        if (pincher) {
-          if (!activeGrab) {
-            activeGrab = findNearestStrokePoint(pincher.px, pincher.py, 55);
-          }
-          if (activeGrab) {
-            setGesture("PINCH → BENDING LINE");
-            const line = strokes[activeGrab.strokeIdx]?.points;
-            if (line && line[activeGrab.pointIdx]) {
-              line[activeGrab.pointIdx].x = pincher.px;
-              line[activeGrab.pointIdx].y = pincher.py;
-              const radius = 7;
-              for (let offset = 1; offset <= radius; offset++) {
-                const falloff = (1 - offset / (radius + 1)) * 0.45;
-                const prev = line[activeGrab.pointIdx - offset];
-                const next = line[activeGrab.pointIdx + offset];
-                if (prev) {
-                  prev.x += (pincher.px - prev.x) * falloff;
-                  prev.y += (pincher.py - prev.y) * falloff;
-                }
-                if (next) {
-                  next.x += (pincher.px - next.x) * falloff;
-                  next.y += (pincher.py - next.y) * falloff;
-                }
-              }
-            }
-          } else {
-            setGesture("PINCH NEAR A LINE TO BEND");
-          }
-        } else {
-          activeGrab = null;
-          setGesture("BEND MODE (PINCH LINE TO PULL)");
+    function updateAndDrawStrokes() {
+      pCtx.save();
+      pCtx.lineCap = "round";
+      pCtx.lineJoin = "round";
+      for (const s of strokes) {
+        if (!s.points || s.points.length < 2) continue;
+        pCtx.beginPath();
+        pCtx.moveTo(s.points[0].x, s.points[0].y);
+        for (let i = 1; i < s.points.length; i++) {
+          pCtx.lineTo(s.points[i].x, s.points[i].y);
         }
+        pCtx.strokeStyle = s.color || "#00e5ff";
+        pCtx.shadowColor = s.color || "#00e5ff";
+        pCtx.shadowBlur = 16;
+        pCtx.lineWidth = 3.5;
+        pCtx.stroke();
+      }
+      pCtx.restore();
+    }
+
+    function processHands(hands) {
+      const m = hands.map(getMetrics);
+
+      if (m.length >= 2 && m[0].isPinching && m[1].isPinching) {
+        currentStroke = null;
+        const a = { x: m[0].px, y: m[0].py };
+        const b = { x: m[1].px, y: m[1].py };
+        if (!dualBeam) {
+          dualBeam = { points: [a, b], color: "#00ffaa" };
+          strokes.push(dualBeam);
+        } else {
+          dualBeam.points = [a, b];
+        }
+        const midX = (a.x + b.x) * 0.5;
+        const midY = (a.y + b.y) * 0.5;
+        spawnSpark(midX, midY, "#00ffaa", 4);
+        triggerGesturePreset("dual", midX, midY);
         return;
       }
+      dualBeam = null;
 
-      activeGrab = null;
+      if (modeSelect.value === "xynth") {
+        const palmHand = m.find((h) => h.isOpenPalm);
+        if (palmHand) {
+          currentStroke = null;
+          spawnSpark(palmHand.px, palmHand.py, "#ff5ca8", 2);
+          triggerGesturePreset("palm", palmHand.px, palmHand.py);
+          return;
+        }
 
-      // In XYNTH mode, single-hand pinch draws a connected synth line
-      if (mode === "xynth") {
-        const pincher = metrics.find((m) => m.isPinching);
+        const peaceHand = m.find((h) => h.isPeace);
+        if (peaceHand) {
+          currentStroke = null;
+          spawnSpark(peaceHand.ix, peaceHand.iy, "#00e5ff", 2);
+          triggerGesturePreset("peace", peaceHand.ix, peaceHand.iy);
+          return;
+        }
+
+        const pincher = m.find((h) => h.isPinching);
         if (pincher) {
-          setGesture("SINGLE PINCH → DRAWING XYNTH LINE");
           if (!currentStroke || currentStroke.color !== "#00ffaa") {
-            finalizeCurrentStroke();
             currentStroke = { points: [], color: "#00ffaa" };
             strokes.push(currentStroke);
           }
           const last = currentStroke.points[currentStroke.points.length - 1];
-          if (!last || Math.hypot(pincher.px - last.x, pincher.py - last.y) > 3) {
+          if (!last || Math.hypot(pincher.px - last.x, pincher.py - last.y) > 4) {
             currentStroke.points.push({ x: pincher.px, y: pincher.py });
           }
+          spawnSpark(pincher.px, pincher.py, "#00ffaa", 2);
+          triggerGesturePreset("pinch", pincher.px, pincher.py);
           return;
         }
       }
 
-      // Index finger point draws neon line / traces ∫
-      const pointer = metrics.find(
-        (m) => m.indexUp && !m.middleUp && !m.ringUp && !m.pinkyUp
-      );
-
+      const pointer = m.find((h) => h.isIndexOnly);
       if (pointer) {
-        setGesture("INDEX POINT → DRAWING / TRACING ∫");
-        if (!currentStroke || currentStroke.color !== "#ff2a85") {
-          finalizeCurrentStroke();
-          currentStroke = { points: [], color: "#ff2a85" };
+        if (!currentStroke || currentStroke.color !== "#00e5ff") {
+          currentStroke = { points: [], color: "#00e5ff" };
           strokes.push(currentStroke);
         }
         const last = currentStroke.points[currentStroke.points.length - 1];
-        if (!last || Math.hypot(pointer.ix - last.x, pointer.iy - last.y) > 3) {
+        if (!last || Math.hypot(pointer.ix - last.x, pointer.iy - last.y) > 4) {
           currentStroke.points.push({ x: pointer.ix, y: pointer.iy });
         }
+        spawnSpark(pointer.ix, pointer.iy, "#00e5ff", 2);
+        setGesture("INDEX DRAW");
       } else {
-        if (currentStroke) {
-          finalizeCurrentStroke();
-        } else {
-          setGesture("PINCH BOTH HANDS TO CONNECT LINE");
-        }
+        currentStroke = null;
+        setGesture("SHOW GESTURE");
       }
     }
 
@@ -793,24 +714,27 @@
 
       if (video.currentTime !== lastVideoTime && handLandmarker) {
         lastVideoTime = video.currentTime;
-        const results = handLandmarker.detectForVideo(video, performance.now());
-        const hands = smoothHands(results.landmarks || []);
+        const res = handLandmarker.detectForVideo(video, performance.now());
+        const hands = smoothHands(res.landmarks || []);
 
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        drawGlowingStrokes();
+        camCtx.clearRect(0, 0, camCanvas.width, camCanvas.height);
+        setHandCount(hands.length);
 
         if (hands.length > 0) {
-          updateTelemetry(hands.length);
-          hands.forEach((lm, idx) => drawHandCircles(lm, idx));
-          handleGestures(hands);
+          hands.forEach((lm, idx) => drawHandDotsOnCam(lm, idx));
+          processHands(hands);
         } else {
-          finalizeCurrentStroke();
-          dualBridgeLine = null;
-          activeGrab = null;
-          updateTelemetry(0);
-          setGesture("NO HANDS DETECTED");
+          currentStroke = null;
+          dualBeam = null;
+          setGesture("IDLE");
         }
       }
+
+      pCtx.fillStyle = "rgba(2, 5, 9, 0.24)";
+      pCtx.fillRect(0, 0, pCanvas.width, pCanvas.height);
+
+      updateAndDrawStrokes();
+      updateAndDrawParticles();
 
       requestAnimationFrame(loop);
     }
