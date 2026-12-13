@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>TECHPAD // Hand Gesture Vector & Integral Studio</title>
+  <style>
+    :root {
+      --bg: #05080c;
+      --panel: rgba(8, 15, 24, 0.86);
+      --border: rgba(0, 255, 170, 0.28);
+      --neon-green: #00ffaa;
+      --neon-cyan: #00e5ff;
+      --neon-pink: #ff2a85;
+      --neon-amber: #ffbe0b;
+      --text: #e6fff7;
+      --muted: #7aa398;
+    }
+
+    * {
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 20% 15%, rgba(0, 255, 170, 0.08), transparent 45%),
+        radial-gradient(circle at 80% 85%, rgba(0, 229, 255, 0.08), transparent 45%),
+        var(--bg);
+      color: var(--text);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 12px;
+      gap: 10px;
+      overflow-x: hidden;
+    }
+
+    .topbar {
+      width: 100%;
+      max-width: 960px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      box-shadow: 0 0 24px rgba(0, 255, 170, 0.08);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .pulse-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--neon-green);
+      box-shadow: 0 0 12px var(--neon-green);
+      animation: pulse 1.6s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.35); opacity: 0.55; }
+    }
+
+    .brand-title {
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      font-size: 0.95rem;
+      color: var(--neon-green);
+      text-shadow: 0 0 10px rgba(0, 255, 170, 0.45);
+    }
+
+    .brand-sub {
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    button, select {
+      background: rgba(12, 26, 38, 0.95);
+      color: var(--text);
+      border: 1px solid rgba(0, 255, 170, 0.35);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-family: inherit;
+      font-size: 0.78rem;
+      cursor: pointer;
+      transition: transform 0.1s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    button:hover:not(:disabled), select:hover {
+      border-color: var(--neon-cyan);
+      box-shadow: 0 0 12px rgba(0, 229, 255, 0.22);
+    }
+
+    button:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+
+    button.primary {
+      background: linear-gradient(135deg, rgba(0, 255, 170, 0.2), rgba(0, 229, 255, 0.2));
+      border-color: var(--neon-green);
+      color: var(--neon-green);
+      font-weight: 700;
+    }
+
+    button.toggled {
+      border-color: var(--neon-green);
+      color: var(--neon-green);
+      box-shadow: 0 0 10px rgba(0, 255, 170, 0.22);
+    }
+
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .stage-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 960px;
+      aspect-ratio: 4 / 3;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #020407;
+      box-shadow: 0 0 35px rgba(0, 255, 170, 0.1);
+    }
+
+    video, canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scaleX(-1);
+    }
+
+    canvas {
+      pointer-events: none;
+    }
+
+    .hud-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 12px;
+      background: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 3px,
+        rgba(0, 255, 170, 0.025) 4px
+      );
+    }
+
+    .hud-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .chip {
+      background: rgba(5, 12, 19, 0.78);
+      border: 1px solid rgba(0, 255, 170, 0.3);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.74rem;
+      color: var(--text);
+      backdrop-filter: blur(4px);
+    }
+
+    .chip strong {
+      color: var(--neon-cyan);
+    }
+
+    .guide-bar {
+      width: 100%;
+      max-width: 960px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 8px;
+      font-size: 0.75rem;
+    }
+
+    .guide-item {
+      border-left: 2px solid var(--neon-green);
+      padding-left: 8px;
+      color: var(--muted);
+    }
+
+    .guide-item b {
+      color: var(--text);
+      display: block;
+      margin-bottom: 2px;
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="brand">
+      <div class="pulse-dot"></div>
+      <div>
+        <div class="brand-title">TECHPAD // v2.5</div>
+        <div class="brand-sub">HAND TRACKING • AUTO-SNAP ∫ • BEND &amp; 3D BOX</div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button id="startBtn" class="primary">INIT CAMERA</button>
+      <select id="modeSelect" title="Gesture Mode">
+        <option value="draw">MODE: NEON LINE / AUTO-∫</option>
+        <option value="bend">MODE: BEND LINE (PINCH)</option>
+        <option value="box">MODE: 3D BOX BUILDER</option>
+      </select>
+      <button id="autoSnapBtn" class="toggled" title="Toggle Auto ∫ Recognition">AUTO-∫: ON</button>
+      <button id="integralBtn">SNAP ∫ NOW</button>
+      <button id="boxBtn">SPAWN BOX</button>
+      <button id="clearBtn">CLEAR</button>
+    </div>
+  </div>
+
+  <div class="stage-wrap">
+    <video id="video" autoplay playsinline muted></video>
+    <canvas id="canvas"></canvas>
+
+    <div class="hud-overlay">
+      <div class="hud-row">
+        <div class="chip" id="statusChip">STATUS: <strong>STANDBY — TAP INIT CAMERA</strong></div>
+        <div class="chip" id="gestureChip">GESTURE: <strong>NONE</strong></div>
+      </div>
+      <div class="hud-row">
+        <div class="chip" id="telemetryChip">NODES: <strong>0/21</strong> • AUTO-∫: <strong>ON</strong></div>
+        <div class="chip" id="colorChip">CORE: <strong>#00FFAA</strong></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="guide-bar">
+    <div class="guide-item">
+      <b>1. Point &amp; Trace ∫</b>
+      Point index finger to draw. Trace an elongated vertical <b>∫</b> curve and lower/relax your finger to auto-snap a crisp integral.
+    </div>
+    <div class="guide-item">
+      <b>2. Pinch Thumb + Index</b>
+      Grabs &amp; bends any line curve smoothly (or moves/rotates a 3D box in Box Mode).
+    </div>
+    <div class="guide-item">
+      <b>3. Two Fingers (Index + Middle)</b>
+      Hover / pause drawing without leaving a trail (or scales a 3D box in Box Mode).
+    </div>
+    <div class="guide-item">
+      <b>4. 21-Point Hand Rings</b>
+      Glowing rings track every joint and fingertip in real time so you can see exact tracking.
+    </div>
+  </div>
+
+  <script type="module">
+    import {
+      FilesetResolver,
+      HandLandmarker
+    } from "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.0";
+
+    const video = document.getElementById("video");
+    const canvas = document.getElementById("canvas");
+    const ctx = canvas.getContext("2d");
+
+    const startBtn = document.getElementById("startBtn");
+    const modeSelect = document.getElementById("modeSelect");
+    const autoSnapBtn = document.getElementById("autoSnapBtn");
+    const integralBtn = document.getElementById("integralBtn");
+    const boxBtn = document.getElementById("boxBtn");
+    const clearBtn = document.getElementById("clearBtn");
+
+    const statusChip = document.getElementById("statusChip");
+    const gestureChip = document.getElementById("gestureChip");
+    const telemetryChip = document.getElementById("telemetryChip");
+
+    const HAND_CONNECTIONS = [
+      [0, 1], [1, 2], [2, 3], [3, 4],
+      [0, 5], [5, 6], [6, 7], [7, 8],
+      [5, 9], [9, 10], [10, 11], [11, 12],
+      [9, 13], [13, 14], [14, 15], [15, 16],
+      [13, 17], [17, 18], [18, 19], [19, 20],
+      [0, 17]
+    ];
+
+    let handLandmarker = null;
+    let smoothedLandmarks = null;
+    let lastVideoTime = -1;
+    let running = false;
+    let autoSnapIntegral = true;
+
+    let strokes = [];
+    let currentStroke = null;
+    let activeGrab = null;
+    let boxes = [];
+
+    const SMOOTH_ALPHA = 0.45;
+
+    function setStatus(msg) {
+      statusChip.innerHTML = `STATUS: <strong>${msg}</strong>`;
+    }
+
+    function setGesture(msg) {
+      gestureChip.innerHTML = `GESTURE: <strong>${msg}</strong>`;
+    }
+
+    function updateTelemetry(nodeCount) {
+      telemetryChip.innerHTML = `NODES: <strong>${nodeCount}/21</strong> • AUTO-∫: <strong>${autoSnapIntegral ? "ON" : "OFF"}</strong>`;
+    }
+
+    autoSnapBtn.addEventListener("click", () => {
+      autoSnapIntegral = !autoSnapIntegral;
+      autoSnapBtn.textContent = `AUTO-∫: ${autoSnapIntegral ? "ON" : "OFF"}`;
+      autoSnapBtn.classList.toggle("toggled", autoSnapIntegral);
+      updateTelemetry(smoothedLandmarks ? 21 : 0);
+    });
+
+    async function initModel() {
+      setStatus("LOADING MEDIAPIPE HAND ENGINE...");
+      const vision = await FilesetResolver.forVisionTasks(
+        "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.0/wasm"
+      );
+
+      const modelPath =
+        "https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task";
+
+      try {
+        handLandmarker = await HandLandmarker.createFromOptions(vision, {
+          baseOptions: { modelAssetPath: modelPath, delegate: "GPU" },
+          runningMode: "VIDEO",
+          numHands: 1
+        });
+      } catch {
+        handLandmarker = await HandLandmarker.createFromOptions(vision, {
+          baseOptions: { modelAssetPath: modelPath, delegate: "CPU" },
+          runningMode: "VIDEO",
+          numHands: 1
+        });
+      }
+
+      setStatus("MODEL READY — TAP INIT CAMERA");
+    }
+
+    startBtn.addEventListener("click", async () => {
+      try {
+        startBtn.disabled = true;
+        if (!handLandmarker) await initModel();
+
+        setStatus("REQUESTING CAMERA ACCESS...");
+        const stream = await navigator.mediaDevices.getUserMedia({
+          video: {
+            facingMode: "user",
+            width: { ideal: 640 },
+            height: { ideal: 480 }
+          },
+          audio: false
+        });
+
+        video.srcObject = stream;
+        await new Promise((resolve) => {
+          if (video.readyState >= 2) return resolve();
+          video.addEventListener("loadeddata", resolve, { once: true });
+        });
+
+        canvas.width = video.videoWidth || 640;
+        canvas.height = video.videoHeight || 480;
+
+        if (boxes.length === 0) {
+          spawnBox(canvas.width * 0.5, canvas.height * 0.5, 120);
+        }
+
+        running = true;
+        setStatus("ONLINE — TRACKING ACTIVE");
+        requestAnimationFrame(loop);
+      } catch (err) {
+        startBtn.disabled = false;
+        setStatus(`CAMERA ERROR: ${err.message || "PERMISSION DENIED"}`);
+      }
+    });
+
+    clearBtn.addEventListener("click", () => {
+      strokes = [];
+      currentStroke = null;
+      activeGrab = null;
+      boxes = [];
+      setGesture("CLEARED");
+    });
+
+    integralBtn.addEventListener("click", () => {
+      const cx = canvas.width * 0.5;
+      const cy = canvas.height * 0.5;
+      strokes.push(buildIntegralPoints(cx, cy, Math.min(canvas.width, canvas.height) * 0.25));
+      setGesture("INTEGRAL (∫) SNAPPED");
+    });
+
+    boxBtn.addEventListener("click", () => {
+      spawnBox(canvas.width * 0.5, canvas.height * 0.5, 130);
+      modeSelect.value = "box";
+      setGesture("3D BOX SPAWNED");
+    });
+
+    function buildIntegralPoints(cx, cy, height) {
+      const pts = [];
+      const steps = 44;
+      const w = height * 0.26;
+      for (let i = 0; i <= steps; i++) {
+        const t = i / steps;
+        const y = cy - height * 0.5 + t * height;
+        let x = cx + Math.sin((t - 0.5) * Math.PI * 1.4) * w * 0.45;
+        if (t < 0.18) {
+          const u = (0.18 - t) / 0.18;
+          x += u * u * w * 0.7;
+        } else if (t > 0.82) {
+          const u = (t - 0.82) / 0.18;
+          x -= u * u * w * 0.7;
+        }
+        pts.push({ x, y });
+      }
+      return pts;
+    }
+
+    // Heuristic detector: checks if a finished stroke looks like a tall S/integral curve
+    function trySnapIntegral(stroke) {
+      if (!stroke || stroke.length < 14) return stroke;
+
+      let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+      for (const p of stroke) {
+        if (p.x < minX) minX = p.x;
+        if (p.x > maxX) maxX = p.x;
+        if (p.y < minY) minY = p.y;
+        if (p.y > maxY) maxY = p.y;
+      }
+
+      const width = maxX - minX;
+      const height = maxY - minY;
+      if (height < 65 || width < 14) return stroke;
+
+      const aspectRatio = height / width; // Tall vertical trace
+      const midY = (minY + maxY) * 0.5;
+
+      // Count horizontal crossings across the vertical middle band
+      let crossings = 0;
+      const centerX = (minX + maxX) * 0.5;
+      for (let i = 1; i < stroke.length; i++) {
+        const prevDx = stroke[i - 1].x - centerX;
+        const currDx = stroke[i].x - centerX;
+        if (
+          Math.abs(stroke[i].y - midY) < height * 0.42 &&
+          ((prevDx <= 0 && currDx > 0) || (prevDx >= 0 && currDx < 0))
+        ) {
+          crossings++;
+        }
+      }
+
+      const verticalProgress = Math.abs(stroke[stroke.length - 1].y - stroke[0].y);
+
+      if (aspectRatio >= 1.45 && crossings >= 2 && verticalProgress >= height * 0.65) {
+        const cx = (minX + maxX) * 0.5;
+        const cy = (minY + maxY) * 0.5;
+        setGesture("AUTO-SNAPPED TO INTEGRAL (∫)");
+        return buildIntegralPoints(cx, cy, height);
+      }
+
+      return stroke;
+    }
+
+    function finalizeCurrentStroke() {
+      if (!currentStroke) return;
+      if (currentStroke.length < 2) {
+        strokes.pop();
+      } else if (autoSnapIntegral) {
+        const idx = strokes.indexOf(currentStroke);
+        if (idx !== -1) {
+          strokes[idx] = trySnapIntegral(currentStroke);
+        }
+      }
+      currentStroke = null;
+    }
+
+    function spawnBox(cx, cy, size) {
+      boxes.push({
+        cx,
+        cy,
+        size,
+        depth: size * 0.55,
+        yaw: 0.45,
+        pitch: -0.32
+      });
+    }
+
+    function smoothLandmarks(raw) {
+      if (!raw) return null;
+      if (!smoothedLandmarks) {
+        smoothedLandmarks = raw.map((p) => ({ x: p.x, y: p.y, z: p.z || 0 }));
+        return smoothedLandmarks;
+      }
+      for (let i = 0; i < raw.length; i++) {
+        smoothedLandmarks[i].x += (raw[i].x - smoothedLandmarks[i].x) * SMOOTH_ALPHA;
+        smoothedLandmarks[i].y += (raw[i].y - smoothedLandmarks[i].y) * SMOOTH_ALPHA;
+        smoothedLandmarks[i].z += ((raw[i].z || 0) - smoothedLandmarks[i].z) * SMOOTH_ALPHA;
+      }
+      return smoothedLandmarks;
+    }
+
+    function isFingerExtended(lm, tipIdx, pipIdx) {
+      return lm[tipIdx].y < lm[pipIdx].y - 0.015;
+    }
+
+    function dist(a, b) {
+      return Math.hypot(a.x - b.x, a.y - b.y);
+    }
+
+    function findNearestStrokePoint(x, y, maxDist = 45) {
+      let best = null;
+      let minD = maxDist;
+      for (let s = 0; s < strokes.length; s++) {
+        const line = strokes[s];
+        for (let p = 0; p < line.length; p++) {
+          const d = Math.hypot(line[p].x - x, line[p].y - y);
+          if (d < minD) {
+            minD = d;
+            best = { strokeIdx: s, pointIdx: p };
+          }
+        }
+      }
+      return best;
+    }
+
+    function drawHandCircles(lm) {
+      ctx.save();
+      ctx.strokeStyle = "rgba(0, 229, 255, 0.35)";
+      ctx.lineWidth = 1.5;
+      for (const [a, b] of HAND_CONNECTIONS) {
+        ctx.beginPath();
+        ctx.moveTo(lm[a].x * canvas.width, lm[a].y * canvas.height);
+        ctx.lineTo(lm[b].x * canvas.width, lm[b].y * canvas.height);
+        ctx.stroke();
+      }
+
+      for (let i = 0; i < lm.length; i++) {
+        const px = lm[i].x * canvas.width;
+        const py = lm[i].y * canvas.height;
+        const isTip = [4, 8, 12, 16, 20].includes(i);
+        const radius = isTip ? 7 : 4;
+
+        ctx.beginPath();
+        ctx.arc(px, py, radius, 0, Math.PI * 2);
+        ctx.fillStyle = isTip ? "rgba(0, 255, 170, 0.25)" : "rgba(0, 229, 255, 0.18)";
+        ctx.fill();
+        ctx.lineWidth = isTip ? 2 : 1.2;
+        ctx.strokeStyle = i === 8 ? "#ff2a85" : isTip ? "#00ffaa" : "#00e5ff";
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    function drawGlowingStrokes() {
+      ctx.save();
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+
+      for (const line of strokes) {
+        if (line.length < 2) continue;
+
+        ctx.beginPath();
+        ctx.moveTo(line[0].x, line[0].y);
+        for (let i = 1; i < line.length; i++) {
+          ctx.lineTo(line[i].x, line[i].y);
+        }
+        ctx.strokeStyle = "rgba(0, 255, 170, 0.35)";
+        ctx.lineWidth = 14;
+        ctx.shadowColor = "#00ffaa";
+        ctx.shadowBlur = 18;
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.moveTo(line[0].x, line[0].y);
+        for (let i = 1; i < line.length; i++) {
+          ctx.lineTo(line[i].x, line[i].y);
+        }
+        ctx.strokeStyle = "#eafff7";
+        ctx.lineWidth = 3.5;
+        ctx.shadowBlur = 8;
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    function drawBoxes() {
+      for (const b of boxes) {
+        const s = b.size * 0.5;
+        const d = b.depth * 0.5;
+        const corners = [
+          [-s, -s, -d], [s, -s, -d], [s, s, -d], [-s, s, -d],
+          [-s, -s, d],  [s, -s, d],  [s, s, d],  [-s, s, d]
+        ];
+
+        const cosY = Math.cos(b.yaw), sinY = Math.sin(b.yaw);
+        const cosX = Math.cos(b.pitch), sinX = Math.sin(b.pitch);
+
+        const proj = corners.map(([x, y, z]) => {
+          const rx = x * cosY - z * sinY;
+          const rz1 = x * sinY + z * cosY;
+          const ry = y * cosX - rz1 * sinX;
+          const rz2 = y * sinX + rz1 * cosX;
+
+          const perspective = 420 / (420 + rz2);
+          return {
+            x: b.cx + rx * perspective,
+            y: b.cy + ry * perspective
+          };
+        });
+
+        const edges = [
+          [0, 1], [1, 2], [2, 3], [3, 0],
+          [4, 5], [5, 6], [6, 7], [7, 4],
+          [0, 4], [1, 5], [2, 6], [3, 7]
+        ];
+
+        ctx.save();
+        ctx.strokeStyle = "#00e5ff";
+        ctx.shadowColor = "#00e5ff";
+        ctx.shadowBlur = 14;
+        ctx.lineWidth = 2.5;
+
+        for (const [i, j] of edges) {
+          ctx.beginPath();
+          ctx.moveTo(proj[i].x, proj[i].y);
+          ctx.lineTo(proj[j].x, proj[j].y);
+          ctx.stroke();
+        }
+
+        for (const pt of proj) {
+          ctx.beginPath();
+          ctx.arc(pt.x, pt.y, 4, 0, Math.PI * 2);
+          ctx.fillStyle = "#00ffaa";
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+    }
+
+    function handleGestures(lm) {
+      const ix = lm[8].x * canvas.width;
+      const iy = lm[8].y * canvas.height;
+      const tx = lm[4].x * canvas.width;
+      const ty = lm[4].y * canvas.height;
+
+      const pinchDist = Math.hypot(ix - tx, iy - ty);
+      const isPinching = pinchDist < 36;
+
+      const indexUp = isFingerExtended(lm, 8, 6);
+      const middleUp = isFingerExtended(lm, 12, 10);
+      const ringUp = isFingerExtended(lm, 16, 14);
+      const pinkyUp = isFingerExtended(lm, 20, 18);
+
+      const mode = modeSelect.value;
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(ix, iy, isPinching ? 14 : 10, 0, Math.PI * 2);
+      ctx.strokeStyle = isPinching ? "#ffbe0b" : "#ff2a85";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      ctx.restore();
+
+      if (mode === "box") {
+        finalizeCurrentStroke();
+        activeGrab = null;
+        const targetBox = boxes[boxes.length - 1];
+        if (targetBox) {
+          if (isPinching) {
+            setGesture("PINCH → MOVE & ROTATE 3D BOX");
+            targetBox.cx = (ix + tx) * 0.5;
+            targetBox.cy = (iy + ty) * 0.5;
+            targetBox.yaw += (ix - canvas.width * 0.5) * 0.00018;
+          } else if (indexUp && middleUp) {
+            setGesture("TWO FINGERS → SCALE 3D BOX");
+            targetBox.size = Math.max(50, Math.min(280, dist(lm[8], lm[12]) * canvas.width * 1.4));
+            targetBox.depth = targetBox.size * 0.55;
+          } else {
+            setGesture("BOX READY (PINCH TO MOVE)");
+          }
+        }
+        return;
+      }
+
+      if (mode === "bend") {
+        finalizeCurrentStroke();
+        if (isPinching) {
+          if (!activeGrab) {
+            activeGrab = findNearestStrokePoint(ix, iy, 55);
+          }
+          if (activeGrab) {
+            setGesture("PINCH → BENDING LINE");
+            const line = strokes[activeGrab.strokeIdx];
+            if (line && line[activeGrab.pointIdx]) {
+              line[activeGrab.pointIdx].x = ix;
+              line[activeGrab.pointIdx].y = iy;
+              const radius = 7;
+              for (let offset = 1; offset <= radius; offset++) {
+                const falloff = (1 - offset / (radius + 1)) * 0.45;
+                const prev = line[activeGrab.pointIdx - offset];
+                const next = line[activeGrab.pointIdx + offset];
+                if (prev) {
+                  prev.x += (ix - prev.x) * falloff;
+                  prev.y += (iy - prev.y) * falloff;
+                }
+                if (next) {
+                  next.x += (ix - next.x) * falloff;
+                  next.y += (iy - next.y) * falloff;
+                }
+              }
+            }
+          } else {
+            setGesture("PINCH NEAR A LINE TO BEND");
+          }
+        } else {
+          activeGrab = null;
+          setGesture("BEND MODE (PINCH LINE TO PULL)");
+        }
+        return;
+      }
+
+      activeGrab = null;
+      const pointingOnly = indexUp && !middleUp && !ringUp && !pinkyUp;
+
+      if (pointingOnly) {
+        setGesture("INDEX POINT → DRAWING / TRACING ∫");
+        if (!currentStroke) {
+          currentStroke = [];
+          strokes.push(currentStroke);
+        }
+        const last = currentStroke[currentStroke.length - 1];
+        if (!last || Math.hypot(ix - last.x, iy - last.y) > 3) {
+          currentStroke.push({ x: ix, y: iy });
+        }
+      } else {
+        if (currentStroke) {
+          finalizeCurrentStroke();
+        } else if (indexUp && middleUp && !ringUp && !pinkyUp) {
+          setGesture("TWO FINGERS → HOVER / PAUSE");
+        } else {
+          setGesture("HAND DETECTED (POINT INDEX TO DRAW)");
+        }
+      }
+    }
+
+    function loop() {
+      if (!running) return;
+
+      if (video.currentTime !== lastVideoTime && handLandmarker) {
+        lastVideoTime = video.currentTime;
+        const results = handLandmarker.detectForVideo(video, performance.now());
+        const rawLm = results.landmarks?.[0] || null;
+        const lm = smoothLandmarks(rawLm);
+
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        drawGlowingStrokes();
+        drawBoxes();
+
+        if (lm) {
+          updateTelemetry(21);
+          drawHandCircles(lm);
+          handleGestures(lm);
+        } else {
+          finalizeCurrentStroke();
+          smoothedLandmarks = null;
+          activeGrab = null;
+          updateTelemetry(0);
+          setGesture("NO HAND IN FRAME");
+        }
+      }
+
+      requestAnimationFrame(loop);
+    }
+
+    initModel().catch(() => {});
+  </script>
+</body>
+</html>
